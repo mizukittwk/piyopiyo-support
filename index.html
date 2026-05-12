@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ぴよぴよカメラ サポート</title>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #667EEA;
+      --secondary: #764BA2;
+      --accent: #F093FB;
+      --bg: #FFF5F7;
+      --card: #ffffff;
+      --text: #3D2B5A;
+      --text-light: #9B8AAE;
+      --gradient: linear-gradient(135deg, #667EEA, #764BA2, #F093FB);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* 背景装飾 */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -200px;
+      right: -200px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(240,147,251,0.15), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -200px;
+      left: -200px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(102,126,234,0.12), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ヘッダー */
+    header {
+      position: relative;
+      z-index: 1;
+      padding: 60px 24px 48px;
+      text-align: center;
+    }
+
+    .app-icon {
+      width: 96px;
+      height: 96px;
+      background: var(--gradient);
+      border-radius: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      margin-bottom: 20px;
+      box-shadow: 0 16px 40px rgba(102,126,234,0.35);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    h1 {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    .tagline {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      font-weight: 300;
+    }
+
+    /* メインコンテンツ */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* セクション */
+    section {
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 20px;
+      background: var(--gradient);
+      border-radius: 2px;
+    }
+
+    /* カード */
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 4px 24px rgba(118,75,162,0.08);
+      border: 1px solid rgba(102,126,234,0.1);
+    }
+
+    /* FAQ */
+    .faq-item {
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(102,126,234,0.1);
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .faq-item:first-child {
+      padding-top: 0;
+    }
+
+    .faq-q {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 8px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .faq-q::before {
+      content: 'Q';
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-weight: 700;
+      color: var(--primary);
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .faq-a {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      line-height: 1.7;
+      padding-left: 22px;
+    }
+
+    /* お問い合わせ */
+    .contact-card {
+      background: var(--gradient);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(102,126,234,0.3);
+    }
+
+    .contact-card p {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .contact-btn {
+      display: inline-block;
+      background: white;
+      color: var(--secondary);
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 14px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .contact-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    }
+
+    /* プライバシーポリシー */
+    .policy-text {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    .policy-text h3 {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin: 20px 0 8px;
+      font-weight: 700;
+    }
+
+    .policy-text h3:first-child {
+      margin-top: 0;
+    }
+
+    /* フッター */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 0 24px 40px;
+      color: var(--text-light);
+      font-size: 0.8rem;
+    }
+
+    /* レスポンシブ */
+    @media (max-width: 480px) {
+      h1 { font-size: 1.6rem; }
+      header { padding: 40px 20px 32px; }
+      .app-icon { width: 80px; height: 80px; font-size: 38px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="app-icon">🐣</div>
+    <h1>ぴよぴよカメラ</h1>
+    <p class="tagline">ペットの鳴き声や推しの声でシャッターを切るカメラアプリ</p>
+  </header>
+
+  <main>
+
+    <!-- よくある質問 -->
+    <section>
+      <div class="section-title">よくある質問</div>
+      <div class="card">
+        <div class="faq-item">
+          <div class="faq-q">どんなアプリですか？</div>
+          <div class="faq-a">シャッターを切るときに動物の鳴き声が鳴るカメラアプリです。ペットや赤ちゃんの自然な表情を引き出すのに最適です。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">オリジナルの音源を登録できますか？</div>
+          <div class="faq-a">はい、動画ファイルから音声を抽出してオリジナルの鳴き声として登録できます。デフォルトでは1スロット利用可能で、追加購入またはサブスクリプションでスロット数を増やせます。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">サブスクリプションをキャンセルするには？</div>
+          <div class="faq-a">iPhoneの「設定」→ Apple ID（お名前）→「サブスクリプション」から「ぴよぴよカメラ」を選択してキャンセルできます。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">購入を別の端末に引き継ぐには？</div>
+          <div class="faq-a">アプリ内の「鳴き声設定」画面右上の「購入を復元」ボタンをタップすると、同じApple IDで購入したスロットやサブスクリプションを復元できます。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">動画撮影中も鳴き声は鳴りますか？</div>
+          <div class="faq-a">はい、動画撮影モードでも録画開始時に選択中の鳴き声が鳴ります。</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">撮影した写真・動画はどこに保存されますか？</div>
+          <div class="faq-a">iPhoneのカメラロール（フォトライブラリ）に自動的に保存されます。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- お問い合わせ -->
+    <section>
+      <div class="section-title">お問い合わせ</div>
+      <div class="contact-card">
+        <p>ご不明な点やご要望がございましたら、<br>お気軽にメールでお問い合わせください。<br>通常2〜3営業日以内にご返信いたします。</p>
+        <a class="contact-btn" href="mailto:support@example.com">✉️ メールで問い合わせる</a>
+      </div>
+    </section>
+
+    <!-- プライバシーポリシー -->
+    <section>
+      <div class="section-title">プライバシーポリシー</div>
+      <div class="card">
+        <div class="policy-text">
+          <h3>収集する情報</h3>
+          本アプリは、広告配信のためにGoogle AdMobを使用しており、デバイスの広告識別子（IDFA）を利用することがあります。IDFAの利用はユーザーの同意に基づきます。
+
+          <h3>カメラ・マイク・フォトライブラリ</h3>
+          写真・動画の撮影および保存のためにカメラ、マイク、フォトライブラリへのアクセスを使用します。取得した映像・音声データは端末内のみで処理され、外部サーバーには送信されません。
+
+          <h3>購入情報</h3>
+          アプリ内課金の処理はAppleが提供するStoreKitを通じて行われます。クレジットカード情報等の支払い情報は開発者には一切送信されません。
+
+          <h3>第三者サービス</h3>
+          本アプリはGoogle AdMob（広告配信）を利用しています。各サービスのプライバシーポリシーについては、各社のウェブサイトをご参照ください。
+
+          <h3>お問い合わせ</h3>
+          プライバシーに関するご質問は、上記のお問い合わせ先までご連絡ください。
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2025 ぴよぴよカメラ. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
